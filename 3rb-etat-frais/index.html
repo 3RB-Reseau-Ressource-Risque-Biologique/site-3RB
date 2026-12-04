@@ -26,11 +26,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-app
 .p3-kicker{margin:0;font-size:.8em;font-weight:700;letter-spacing:.04em;color:var(--mute)}
 .p3-name{margin:2px 0 0;font-size:1.22em;font-weight:700;line-height:1.2;color:var(--ink)}
 .p3-tabs{background:var(--grey)}
-.p3-tabs .p3-wrap{display:flex;gap:4px;overflow-x:auto}
-.p3-tabs a{display:block;padding:11px 14px;color:var(--b);text-decoration:none;font-weight:700;font-size:.94em;white-space:nowrap;border-bottom:3px solid transparent}
+.p3-tabs .p3-wrap{display:flex;gap:2px;overflow-x:auto}
+.p3-tabs a{display:block;padding:11px 12px;color:var(--b);text-decoration:none;font-weight:700;font-size:.94em;white-space:nowrap;border-bottom:3px solid transparent}
 .p3-tabs a:hover{text-decoration:underline}
 .p3-tabs a[aria-current]{background:#fff;border-bottom-color:var(--b)}
 .p3-tabs a:focus-visible{outline:2px solid var(--b);outline-offset:-2px}
+.p3-tabs .p3-ext{font-weight:600;color:#4a4a4a}
+.p3-tabs .p3-ext:hover{color:var(--b)}
+.p3-tabs .p3-wrap{flex-wrap:wrap}
+.p3-extgrp{display:flex;margin-left:auto}
+.p3-tabs .p3-ext{padding:11px 8px;font-size:.88em}
+.p3-extgrp a+a{border-left:1px solid #c4c4c4}
+.p3-tabs .p3-ext svg{vertical-align:-2px;margin-right:6px}
 main.p3-wrap{padding-top:28px;padding-bottom:40px}
 .p3-foot{background:var(--b);color:#f1dede;font-size:.9em}
 .p3-foot .p3-wrap{padding-top:20px;padding-bottom:22px}
@@ -46,6 +53,8 @@ main.p3-wrap{padding-top:28px;padding-bottom:40px}
  main.p3-wrap{padding:16px 8px 28px}
  .p3-tabs .p3-wrap{padding:0;gap:0}
  .p3-tabs a{flex:1 1 0;white-space:normal;text-align:center;padding:10px 6px;font-size:.86em;line-height:1.25}
+ .p3-extgrp{flex:1 1 100%;margin-left:0;border-top:1px solid #cfcfcf}
+ .p3-tabs .p3-ext{flex:1 1 50%;padding:8px 6px;font-size:.8em;border-bottom:0}
 }
 @media print{
  .p3-tabs,.p3-foot .p3-links{display:none}
@@ -81,7 +90,7 @@ main.p3-wrap{padding-top:28px;padding-bottom:40px}
 </div>
 </div>
 </header>
-<nav class="p3-tabs" aria-label="Outils du groupe 3RB"><div class="p3-wrap"><a href="../3rb-faisabilite/">Faisabilit&#xE9; d&#x2019;une manipulation</a><a href="../3rb-etat-frais/" aria-current="page">&#xC9;tat frais &#xE9;tape par &#xE9;tape</a></div></nav>
+<nav class="p3-tabs" aria-label="Outils du groupe 3RB"><div class="p3-wrap"><a href="../3rb-faisabilite/">Faisabilit&#xE9; d&#x2019;une manipulation</a><a href="../3rb-etat-frais/" aria-current="page">&#xC9;tat frais &#xE9;tape par &#xE9;tape</a><span class="p3-extgrp"><a class="p3-ext" id="p3-bug" href="mailto:3rb.esst@gmail.com?subject=%5B3RB%5D%20Bug%20%3A%20%C3%89tat%20frais%20%C3%A9tape%20par%20%C3%A9tape">Signaler un bug</a><a class="p3-ext" href="https://www.inrs.fr/pages-contact/FormulaireEVAD.html?currentUrl=https://www.inrs.fr/services/assistance/questions.html" target="_blank" rel="noopener" title="Formulaire de l&#x2019;INRS (s&#x2019;ouvre dans un nouvel onglet)">Poser une question &#xE0; l&#x2019;INRS</a></span></div></nav>
 <main class="p3-wrap">
 <p class="p3-printinfo" id="p3-printinfo"></p>
 <div id="aide3rb2" class="b3rb">
@@ -367,6 +376,11 @@ main.p3-wrap{padding-top:28px;padding-bottom:40px}
   var info = document.getElementById("p3-printinfo");
   function date() { info.textContent = "\u00C9tat frais\u00A0: ma\u00EEtrise du risque \u00E9tape par \u00E9tape \u00B7 Groupe 3RB \u00B7 imprim\u00E9 le " + new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
   window.addEventListener("beforeprint", date);
+  var bug = document.getElementById("p3-bug");
+  bug.addEventListener("click", function () {
+    var corps = "Bonjour,\n\nVoici le probl\u00E8me rencontr\u00E9 :\n\n- Ce que j\u2019ai fait :\n- Ce qui s\u2019est pass\u00E9 :\n- Ce que j\u2019attendais :\n\n(Informations techniques, merci de les laisser)\nOutil : \u00C9tat frais\u00A0: ma\u00EEtrise du risque \u00E9tape par \u00E9tape\nVersion : 1.3.0\nAdresse : " + location.href + "\nNavigateur : " + navigator.userAgent + "\n";
+    bug.href = "mailto:3rb.esst@gmail.com?subject=" + encodeURIComponent("[3RB] Bug : \u00C9tat frais \u00E9tape par \u00E9tape") + "&body=" + encodeURIComponent(corps);
+  });
   document.getElementById("p3-print").addEventListener("click", function () { date(); window.print(); });
 })();
 </script>
@@ -377,7 +391,7 @@ main.p3-wrap{padding-top:28px;padding-bottom:40px}
 <p><strong>&#xA9; 2026 Groupe 3RB</strong> &#xB7; Tous droits r&#xE9;serv&#xE9;s</p>
 <p>Outil p&#xE9;dagogique d&#x2019;aide &#xE0; la d&#xE9;cision. Il ne remplace pas l&#x2019;&#xE9;valuation des risques biologiques men&#xE9;e dans votre &#xE9;tablissement.</p>
 <p>Aucune donn&#xE9;e saisie n&#x2019;est enregistr&#xE9;e ni transmise&#xA0;: tout se passe dans votre navigateur.</p>
-<p class="p3-links">Autre outil&#xA0;: <a href="../3rb-faisabilite/">Faisabilit&#xE9; d&#x2019;une manipulation de microbiologie</a> &#xB7; Version 1.2.0</p>
+<p class="p3-links">Autre outil&#xA0;: <a href="../3rb-faisabilite/">Faisabilit&#xE9; d&#x2019;une manipulation de microbiologie</a> &#xB7; Version 1.3.0</p>
 </div>
 </div>
 </footer>
